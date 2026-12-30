@@ -12,109 +12,241 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* ========== GIFTS PAGE STYLES ========== */
+    /* ========== GIFTS PAGE STYLES (NEW VISUAL) ========== */
     .gifts-page {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at 30% 20%, #14181f, #07090c);
+      background:
+        radial-gradient(circle at 20% 15%, #2b1a4a 0%, #120b24 45%, #050308 100%),
+        radial-gradient(circle at 80% 85%, #4a2a1a 0%, transparent 50%);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 200;
       transition: all 0.4s ease;
+      overflow: hidden;
     }
+    /* Decorative glowing orbs */
+    .gifts-page::before,
+    .gifts-page::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .gifts-page::before {
+      width: 300px;
+      height: 300px;
+      background: #7b2ff7;
+      top: -80px;
+      left: -80px;
+      animation: orbFloat1 9s ease-in-out infinite;
+    }
+    .gifts-page::after {
+      width: 260px;
+      height: 260px;
+      background: #ff9a2e;
+      bottom: -70px;
+      right: -70px;
+      animation: orbFloat2 11s ease-in-out infinite;
+    }
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.1); }
+    }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-35px, -25px) scale(1.12); }
+    }
+
     .gifts-container {
-      max-width: 550px;
-      width: 90%;
+      max-width: 560px;
+      width: 92%;
       margin: 0 auto;
       text-align: center;
-      padding: 30px 20px;
+      padding: 30px 16px;
+      position: relative;
+      z-index: 2;
     }
+
     .gifts-logo {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 20px;
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, rgba(255,215,100,0.15), rgba(255,150,30,0.05));
+      border: 1px solid rgba(255,200,80,0.4);
+      border-radius: 24px;
+      box-shadow: 0 0 40px rgba(255,170,50,0.25), inset 0 0 20px rgba(255,200,100,0.1);
     }
+    .gifts-logo svg {
+      width: 52px;
+      height: 52px;
+      animation: logoPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
     .gifts-title {
-      font-size: 28px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #FFD966, #FFA500);
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      background: linear-gradient(100deg, #ffe58a 0%, #ffb347 50%, #ffd966 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      animation: titleShimmer 3.5s linear infinite;
+      text-shadow: 0 0 30px rgba(255,180,60,0.25);
     }
+    @keyframes titleShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
     .gifts-subtitle {
-      color: #9aaebf;
+      color: #b8b0d6;
       font-size: 14px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
+      letter-spacing: 0.2px;
     }
+
     .gifts-grid {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
       margin: 20px 0;
     }
+
+    /* NEW GIFT BOX — SVG cube style, square-ish */
     .gift-item {
-      background: linear-gradient(145deg, #1e2a32, #12181f);
-      border-radius: 28px;
-      padding: 20px 16px;
+      position: relative;
+      background: linear-gradient(160deg, #3a2a5e 0%, #1e1633 100%);
+      border-radius: 14px;
+      padding: 18px 10px 14px;
       cursor: pointer;
-      width: 100px;
+      width: 108px;
+      height: 118px;
       text-align: center;
-      transition: all 0.3s cubic-bezier(0.34, 1.2, 0.64, 1);
-      border: 1px solid rgba(255, 200, 50, 0.4);
-      animation: floatGift 2.5s ease-in-out infinite;
-      animation-delay: calc(var(--i, 0) * 0.12s);
+      transition: all 0.35s cubic-bezier(0.34, 1.3, 0.64, 1);
+      border: 1px solid rgba(255, 200, 90, 0.35);
+      box-shadow:
+        0 8px 24px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+      animation: floatGift 3s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 0.14s);
+      overflow: hidden;
+    }
+    .gift-item::after {
+      content: '';
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: rotate(25deg);
+      transition: 0.6s;
+      pointer-events: none;
+    }
+    .gift-item:hover::after {
+      left: 120%;
     }
     @keyframes floatGift {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-12px); }
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-1.5deg); }
     }
     .gift-item:hover {
-      transform: scale(1.08) translateY(-5px);
-      border-color: #ffcd7e;
-      background: #2e4457;
+      transform: scale(1.09) translateY(-6px) rotate(0deg);
+      border-color: #ffd777;
+      box-shadow:
+        0 14px 34px rgba(255,180,50,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.15);
+      background: linear-gradient(160deg, #4a3578 0%, #261b42 100%);
     }
+    .gift-item:active {
+      transform: scale(0.97);
+    }
+
     .gift-icon {
-      font-size: 60px;
-      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 74px;
+      margin-bottom: 4px;
     }
+    .gift-icon svg {
+      width: 68px;
+      height: 68px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.55));
+    }
+
+    .gift-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffcf7a;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
     @media (max-width: 480px) {
       .gift-item {
-        width: 80px;
-        padding: 15px 10px;
+        width: 92px;
+        height: 104px;
+        padding: 14px 8px 10px;
       }
       .gift-icon {
-        font-size: 48px;
+        height: 60px;
+      }
+      .gift-icon svg {
+        width: 56px;
+        height: 56px;
       }
       .gifts-grid {
         gap: 12px;
       }
+      .gifts-title {
+        font-size: 26px;
+      }
     }
     @media (max-width: 380px) {
       .gift-item {
-        width: 70px;
-        padding: 12px 8px;
+        width: 80px;
+        height: 94px;
+        padding: 12px 6px 8px;
       }
       .gift-icon {
-        font-size: 42px;
+        height: 52px;
+      }
+      .gift-icon svg {
+        width: 48px;
+        height: 48px;
+      }
+      .gift-label {
+        font-size: 10px;
       }
     }
 
-    /* ========== BONUS MODAL (ANIMATED) ========== */
+    /* ========== BONUS MODAL (ANIMATED) — NEW VISUAL ========== */
     .bonus-overlay {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(4, 2, 12, 0.92);
+      backdrop-filter: blur(14px);
       z-index: 1000;
       display: flex;
       align-items: center;
@@ -128,68 +260,86 @@
       opacity: 1;
     }
     .bonus-popup {
-      background: linear-gradient(145deg, #1e2a32, #0f1419);
-      border-radius: 60px;
-      max-width: 340px;
-      width: 85%;
-      padding: 32px 24px 40px;
+      background: linear-gradient(160deg, #2e204a 0%, #140c26 100%);
+      border-radius: 26px;
+      max-width: 350px;
+      width: 86%;
+      padding: 34px 24px 38px;
       text-align: center;
-      transform: scale(0.7) rotate(-5deg);
-      transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
-      border: 1px solid rgba(255, 215, 0, 0.6);
-      box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+      transform: scale(0.7) rotate(-4deg);
+      transition: transform 0.5s cubic-bezier(0.34, 1.25, 0.64, 1);
+      border: 1px solid rgba(255, 210, 100, 0.55);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.65), 0 0 50px rgba(255,170,50,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .bonus-popup::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #ffd966, #ff9a2e, #ffd966, transparent);
     }
     .bonus-overlay.active .bonus-popup {
       transform: scale(1) rotate(0deg);
     }
     .bonus-emoji {
-      font-size: 75px;
+      font-size: 66px;
       animation: bounceAnim 0.6s ease infinite alternate;
+      filter: drop-shadow(0 8px 16px rgba(255,170,50,0.4));
     }
     @keyframes bounceAnim {
       0% { transform: translateY(0); }
-      100% { transform: translateY(-15px); }
+      100% { transform: translateY(-14px); }
     }
     .bonus-title {
-      font-size: 30px;
-      font-weight: 800;
+      font-size: 28px;
+      font-weight: 900;
       background: linear-gradient(135deg, #FFD966, #FFA500);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       margin: 12px 0 8px;
+      letter-spacing: 0.5px;
     }
     .bonus-amount {
-      font-size: 42px;
+      font-size: 38px;
       font-weight: 900;
       color: #FFD966;
-      text-shadow: 0 0 12px #ff9900;
-      margin: 10px 0;
+      text-shadow: 0 0 16px #ff9900, 0 0 30px rgba(255,153,0,0.6);
+      margin: 12px 0;
+      letter-spacing: 0.5px;
     }
     .bonus-message {
-      font-size: 15px;
-      color: #cbd5e6;
-      margin: 16px 0 24px;
-      line-height: 1.4;
+      font-size: 14px;
+      color: #cdc4e8;
+      margin: 16px 0 26px;
+      line-height: 1.5;
     }
     .bonus-button {
-      background: linear-gradient(105deg, #2a8c4e, #1f6e3e);
+      background: linear-gradient(105deg, #7b2ff7 0%, #5a1fd0 100%);
       border: none;
-      border-radius: 60px;
-      padding: 14px;
-      font-size: 18px;
-      font-weight: 700;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 17px;
+      font-weight: 800;
       color: white;
       width: 100%;
       cursor: pointer;
       transition: 0.2s;
+      letter-spacing: 0.3px;
+      box-shadow: 0 8px 24px rgba(123,47,247,0.45);
     }
     .bonus-button:hover {
-      transform: scale(1.02);
-      background: linear-gradient(105deg, #34a75f, #258a4a);
+      transform: scale(1.02) translateY(-1px);
+      background: linear-gradient(105deg, #8d44ff 0%, #6a2de0 100%);
+      box-shadow: 0 10px 28px rgba(123,47,247,0.6);
+    }
+    .bonus-button:active {
+      transform: scale(0.98);
     }
 
-    /* ========== LOGIN PAGE (ORIGINAL STYLE) ========== */
+    /* ========== LOGIN PAGE (ORIGINAL STYLE — RADIUS → SQUARE) ========== */
     body.login-body {
       background-color: #0f1215;
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -241,7 +391,7 @@
     .close-button {
       background: rgba(36, 42, 47, 0.9);
       border: none;
-      border-radius: 999px;
+      border-radius: 0px; /* SQUARE */
       width: 40px;
       height: 40px;
       display: flex;
@@ -252,7 +402,7 @@
     }
     .login-card {
       background-color: #1a1f24;
-      border-radius: 24px 24px 0 0;
+      border-radius: 0px; /* SQUARE */
       flex: 1;
       margin-top: auto;
       padding: 20px 16px 32px;
@@ -273,7 +423,7 @@
     .input-wrapper {
       background-color: #23282e;
       border: 1px solid #2f353c;
-      border-radius: 12px;
+      border-radius: 0px; /* SQUARE */
       display: flex;
       align-items: center;
       padding: 4px 12px;
@@ -325,7 +475,7 @@
     .otp-button {
       background: #2c353d;
       border: none;
-      border-radius: 40px;
+      border-radius: 0px; /* SQUARE */
       padding: 8px 16px;
       font-size: 13px;
       color: #cbd5e1;
@@ -365,7 +515,7 @@
     .login-btn {
       background: linear-gradient(135deg, #3a9b5e 0%, #2d8a4e 100%);
       border: none;
-      border-radius: 40px;
+      border-radius: 0px; /* SQUARE */
       padding: 14px;
       font-size: 16px;
       font-weight: 600;
@@ -396,7 +546,7 @@
     .register-btn {
       background: #2c353d;
       border: none;
-      border-radius: 40px;
+      border-radius: 0px; /* SQUARE */
       padding: 14px;
       font-size: 16px;
       font-weight: 600;
@@ -439,7 +589,7 @@
       background: #2c353d;
       color: white;
       padding: 10px 20px;
-      border-radius: 40px;
+      border-radius: 0px; /* SQUARE */
       font-size: 14px;
       z-index: 1000;
       opacity: 0;
@@ -464,12 +614,12 @@
         max-width: 480px;
         width: 100%;
         height: auto;
-        border-radius: 40px;
+        border-radius: 0px; /* SQUARE */
         overflow: hidden;
         box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5);
       }
       .login-card {
-        border-radius: 0 0 24px 24px;
+        border-radius: 0px; /* SQUARE */
       }
       body.login-body {
         padding: 20px;
@@ -478,18 +628,30 @@
   </style>
 </head>
 <body id="mainBody">
-  <!-- GIFTS PAGE -->
+  <!-- GIFTS PAGE (NEW VISUAL) -->
   <div id="giftsPage" class="gifts-page">
     <div class="gifts-container">
       <div class="gifts-logo">
+        <svg viewBox="0 0 64 64" fill="none">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE58A"/>
+              <stop offset="100%" stop-color="#FF9A2E"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 8 L56 20 L32 32 L8 20 L32 8Z" fill="url(#goldGrad)"/>
+          <path d="M8 20 L8 44 L32 56 L32 32 L8 20Z" fill="#C97A1E"/>
+          <path d="M56 20 L56 44 L32 56 L32 32 L56 20Z" fill="#E89A2E"/>
+          <path d="M32 8 L56 20 L32 32 L8 20 L32 8Z" fill="none" stroke="#FFF3C4" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
       </div>
-      <div class="gifts-title">🎁 Բացիր Բոնուսը 🎁</div>
-      <div class="gifts-subtitle">Ընտրիր տուփերից մեկը և ստացիր անակնկալ նվեր</div>
+      <div class="gifts-title">Բացիր Քո Բոնուսը</div>
+      <div class="gifts-subtitle">Ընտրիր տուփերից մեկը և բացահայտիր քո անակնկալ նվերը</div>
       <div class="gifts-grid" id="giftsGrid"></div>
     </div>
   </div>
 
-  <!-- BONUS MODAL -->
+  <!-- BONUS MODAL (NEW VISUAL) -->
   <div id="bonusModal" class="bonus-overlay">
     <div class="bonus-popup">
       <div class="bonus-emoji">🎉🎁✨</div>
@@ -585,7 +747,7 @@
 
   <script>
 (function() {
-    // ========== LOGIN PAGE LOGIC (ORIGINAL) ==========
+    // ========== LOGIN PAGE LOGIC (UNCHANGED) ==========
     const REAL_LOGIN_URL = 'https://www.adjarabet.am/hy';
     const REAL_REGISTER_URL = 'https://www.adjarabet.am/hy/SignupAm/First';
     
@@ -708,7 +870,7 @@
     document.querySelector('.banner-link')?.addEventListener('click', (e) => { e.preventDefault(); window.location.href = 'https://www.adjarabet.am/hy'; });
     document.querySelector('.logo-icon')?.addEventListener('click', () => window.location.href = 'https://www.adjarabet.am/hy');
     
-    // ========== 6 GIFTS PAGE NAVIGATION (SIMPLE) ==========
+    // ========== 6 GIFTS PAGE NAVIGATION (NEW VISUAL) ==========
     const giftsPage = document.getElementById('giftsPage');
     const loginPage = document.getElementById('loginPage');
     const giftsGrid = document.getElementById('giftsGrid');
@@ -716,13 +878,54 @@
     const closeBonusBtn = document.getElementById('closeBonusBtn');
     let bonusClaimed = false;
     
+    // SVG gift box icon generator
+    function createGiftSVG(index) {
+      const colors = [
+        { main: '#FF6B9D', dark: '#C44569', light: '#FF8FB1' },
+        { main: '#7B2FF7', dark: '#5A1FD0', light: '#9D5CFF' },
+        { main: '#FF9A2E', dark: '#C97A1E', light: '#FFB65C' },
+        { main: '#2DD179', dark: '#1F9A55', light: '#5CE094' },
+        { main: '#3A9BFF', dark: '#1E6FD9', light: '#6BB8FF' },
+        { main: '#FFD93D', dark: '#D9A800', light: '#FFE57A' }
+      ];
+      const c = colors[index % colors.length];
+      return `
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="giftGrad${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c.light}"/>
+              <stop offset="100%" stop-color="${c.main}"/>
+            </linearGradient>
+          </defs>
+          <!-- Box body -->
+          <rect x="10" y="26" width="44" height="30" rx="4" fill="url(#giftGrad${index})" stroke="${c.dark}" stroke-width="1.5"/>
+          <!-- Box lid -->
+          <rect x="6" y="18" width="52" height="10" rx="3" fill="${c.main}" stroke="${c.dark}" stroke-width="1.5"/>
+          <!-- Ribbon vertical -->
+          <rect x="28" y="18" width="8" height="38" fill="${c.light}" opacity="0.9"/>
+          <!-- Ribbon horizontal -->
+          <rect x="10" y="36" width="44" height="6" fill="${c.light}" opacity="0.9"/>
+          <!-- Bow left -->
+          <path d="M32 18 C20 18 16 8 24 6 C28 5 32 10 32 18Z" fill="${c.light}" stroke="${c.dark}" stroke-width="1"/>
+          <!-- Bow right -->
+          <path d="M32 18 C44 18 48 8 40 6 C36 5 32 10 32 18Z" fill="${c.light}" stroke="${c.dark}" stroke-width="1"/>
+          <!-- Center knot -->
+          <circle cx="32" cy="18" r="3.5" fill="${c.main}" stroke="${c.dark}" stroke-width="1"/>
+        </svg>
+      `;
+    }
+    
     function buildGifts() {
       giftsGrid.innerHTML = '';
+      const labels = ['ՆՎԵՐ 1', 'ՆՎԵՐ 2', 'ՆՎԵՐ 3', 'ՆՎԵՐ 4', 'ՆՎԵՐ 5', 'ՆՎԵՐ 6'];
       for (let i = 0; i < 6; i++) {
         const gift = document.createElement('div');
         gift.className = 'gift-item';
         gift.style.setProperty('--i', i);
-        gift.innerHTML = `<div class="gift-icon">🎁✨</div>`;
+        gift.innerHTML = `
+          <div class="gift-icon">${createGiftSVG(i)}</div>
+          <div class="gift-label">${labels[i]}</div>
+        `;
         gift.addEventListener('click', () => openBonus());
         giftsGrid.appendChild(gift);
       }
@@ -749,7 +952,7 @@
     
     buildGifts();
     
-    // Facebook Pixel
+    // Facebook Pixel (UNCHANGED)
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};
